@@ -1,0 +1,25 @@
+[project]
+name = "hermes-goal-review-gate"
+version = "1.0.1"
+description = "Legacy independent goal acceptance review, with explicit Hermes runtime compatibility checks."
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.semantic_release]
+allow_zero_version = true
+version_toml = ["pyproject.toml:project.version"]
+version_variables = ["plugin.yaml:version"]
+tag_format = "v{version}"
+commit_message = "chore(release): {version} [skip ci]"
+
+[tool.semantic_release.branches.main]
+match = "main"
+prerelease = false
+
+[tool.semantic_release.changelog]
+mode = "update"
+insertion_flag = "<!-- version list -->"
+
+[tool.semantic_release.changelog.default_templates]
+changelog_file = "CHANGELOG.md"
+mask_initial_release = false

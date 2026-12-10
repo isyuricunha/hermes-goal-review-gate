@@ -43,9 +43,12 @@ def _result_to_directive(response: Any) -> dict[str, str]:
         return _pause("The independent review failed, exhausted its budget, or returned invalid structured output.")
 
     try:
-        from tools.delegation_output_schema import extract_json_candidate
+        try:
+            from agent.subagents.output_schema import extract_json_candidate
+        except ImportError:
+            from tools.delegation_output_schema import extract_json_candidate
         data = json.loads(extract_json_candidate(str(result.get("summary") or "")))
-    except (TypeError, ValueError):
+    except (ImportError, TypeError, ValueError):
         return _pause("The independent review returned unreadable findings.")
     if not isinstance(data, dict):
         return _pause("The independent review result was not an object.")
