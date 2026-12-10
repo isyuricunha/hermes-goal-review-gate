@@ -1,6 +1,6 @@
 [project]
 name = "hermes-goal-review-gate"
-version = "1.0.1"
+version = "2.0.0"
 description = "Independent tool-backed goal acceptance review using native session forks and quality gates."
 requires-python = ">=3.14"
 dependencies = []
