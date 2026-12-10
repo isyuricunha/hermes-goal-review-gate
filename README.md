@@ -5,6 +5,16 @@
 
 Independent, tool-backed acceptance review for [Hermes Agent](https://github.com/NousResearch/hermes-agent) goals. Uses native quality gates and session forks, without modifying the Hermes core or overriding its judge.
 
+## Purpose and use cases
+
+Require a separate read-only inspection before an explicitly enrolled goal can be judged complete. The native quality gate remains the blocking mechanism and the native judge retains final authority.
+
+Typical use cases:
+
+- Verify a code or documentation deliverable against its acceptance contract.
+- Return concrete corrective findings when an agent claims completion without sufficient evidence.
+- Combine independent file inspection with native deterministic test gates for an important engineering goal.
+
 ## Requirements
 
 - Linux, Hermes 1.0.x, and a recorded local session workspace.
