@@ -1,0 +1,5 @@
+# Goal Review Gate compatibility
+
+This legacy plugin depends on a synchronous `pre_goal_completion` hook that is not present in Hermes 1.0.0. It must remain disabled on that runtime. Neither `pre_verify` nor the auxiliary-call observer hooks are equivalent: they cannot veto the native judge's DONE transition. Native `/goal gate add <command>` provides deterministic verification, and `/review` provides explicit independent review, but neither automatically reproduces this plugin's acceptance review. Do not enable this plugin until a supported synchronous acceptance hook exists. The legacy review code and tests are preserved.
+
+The manifest rejects Hermes 1.x until an equivalent hook is verified and the version constraint can be revised. Registration also refuses any older build that lacks the synchronous hook.
