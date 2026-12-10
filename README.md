@@ -4,6 +4,24 @@ This legacy plugin depends on a synchronous `pre_goal_completion` hook that is n
 
 The manifest rejects Hermes 1.x until an equivalent hook is verified and the version constraint can be revised. Registration also refuses any older build that lacks the synchronous hook.
 
+## Installation (legacy runtimes only)
+
+Do not install or enable this extension on Hermes 1.0 or newer. On an older runtime that explicitly exposes the synchronous `pre_goal_completion` hook, install it disabled first and verify compatibility:
+
+```bash
+hermes plugins install isyuricunha/hermes-goal-review-gate --no-enable
+hermes plugins doctor goal-review-gate --ci
+```
+
+Enable with `hermes plugins enable goal-review-gate` only if the compatibility check succeeds and the native completion hook is supported. The version constraint alone does not guarantee support on an older build.
+
+## Update and removal
+
+```bash
+hermes plugins update goal-review-gate
+hermes plugins disable goal-review-gate
+```
+
 ## Releases
 
 [![CI](https://github.com/isyuricunha/hermes-goal-review-gate/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/isyuricunha/hermes-goal-review-gate/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/isyuricunha/hermes-goal-review-gate)](https://github.com/isyuricunha/hermes-goal-review-gate/releases)
