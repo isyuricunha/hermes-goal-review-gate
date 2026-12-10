@@ -161,4 +161,7 @@ def review_goal_completion(
 
 
 def register(ctx: Any) -> None:
+    from hermes_cli.plugins import VALID_HOOKS
+    if "pre_goal_completion" not in VALID_HOOKS:
+        raise RuntimeError("Unsupported Hermes runtime: synchronous pre_goal_completion hook is unavailable")
     ctx.register_hook("pre_goal_completion", review_goal_completion)

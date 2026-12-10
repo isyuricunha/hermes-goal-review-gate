@@ -1,5 +1,6 @@
 name: goal-review-gate
-version: 1.0.0
+version: 1.0.1
+requires_hermes: "<1.0.0"
 description: "Independent tool-using review before the native /goal judge can finalize DONE."
 provides_hooks:
   - pre_goal_completion
