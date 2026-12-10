@@ -1,6 +1,10 @@
 name: goal-review-gate
 version: "1.0.1"
-requires_hermes: "<1.0.0"
-description: "Independent tool-using review before the native /goal judge can finalize DONE."
+requires_hermes: ">=1.0.0,<2.0.0"
+description: "Independent tool-backed goal acceptance review using native session forks and quality gates."
+capabilities:
+  - llm.session_fork
 provides_hooks:
-  - pre_goal_completion
+  - pre_llm_call
+  - post_llm_call
+  - post_tool_call
