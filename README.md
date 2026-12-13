@@ -98,3 +98,11 @@ hermes plugins doctor . --ci
 ```
 
 The tests cover receipt validation, cancellation, stale bindings, observed tool success, the real native `GoalManager` and shell gate, and an actual Hermes agent turn and fork with a scripted offline provider. No real provider calls are needed. CI tests the supported pinned Hermes runtime; Semantic Release publishes version-aligned releases after successful tests on `main`. Releases never deploy a running agent.
+
+## Release automation
+
+After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.
+
+Run `node --test release/manifest.test.mjs` from the checkout root with Node.js 26 to check version handling without publishing. After a release, fast-forward a clean development checkout with `git pull --ff-only`. Update the installed plugin separately with `hermes plugins update goal-review-gate`.
+
+If publication stops after a version commit, compare the tested commit, changelog, tag, Git notes and GitHub release before retrying. Restore only missing artifacts from the verified release commit. Never move a published tag.
