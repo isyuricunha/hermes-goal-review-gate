@@ -187,9 +187,11 @@ class ReviewTests(unittest.TestCase):
     def test_native_goal_manager_gate_blocks_judge_and_allows_approved(self):
         # Real production GoalManager, actual native subprocess and frozen checker.
         # Only the provider judge and database persistence are mocked.
-        with patch.object(goals, "load_goal", return_value=self.state), patch.object(goals, "save_goal"), patch.object(goals, "_gate_workspace", return_value=(str(self.workspace), None)), patch.object(goals, "judge_goal", return_value=("done", "native judge approved", False, None, False)) as judge:
+        from importlib import import_module
+        manager_module = import_module(goals.GoalManager.__module__)
+        with patch.object(manager_module, "load_goal", return_value=self.state), patch.object(manager_module, "save_goal"), patch.object(manager_module, "_gate_workspace", return_value=(str(self.workspace), None)), patch.object(manager_module, "judge_goal", return_value=("done", "native judge approved", False, None, False)) as judge:
             manager=goals.GoalManager("session")
-            self.state.gates[0].frozen={str(self.c.script):goals.freeze_digest(str(self.c.script),str(self.workspace),adding=True)}
+            self.state.gates[0].frozen={str(self.c.script):manager_module.freeze_digest(str(self.c.script),str(self.workspace),adding=True)}
             self.prepare(); self.c._finish(self.c.reviews["session"],"changes_required","Missing artifact",1)
             first=manager.evaluate_after_turn("claimed done")
             self.assertEqual(first["verdict"],"gate_failed")
