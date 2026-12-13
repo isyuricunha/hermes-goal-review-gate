@@ -17,7 +17,7 @@ Typical use cases:
 
 ## Requirements
 
-- Linux, Hermes 1.0.x, and a recorded local session workspace.
+- Linux, Hermes Agent 1.0.0 or a compatible later 1.x release (`>=1.0.0,<2.0.0`), and a recorded local session workspace. The offline native gate/fork suite has passed on Hermes 1.0.3 with simulated model responses.
 - Native session forks and the `pre_llm_call`, `post_llm_call`, and `post_tool_call` hooks.
 - An agent/model runtime that supports native Hermes tool calling and session forks.
 - Explicit operator consent for the reviewer capability and its two core inspection tools.
